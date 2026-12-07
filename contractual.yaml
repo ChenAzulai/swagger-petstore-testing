@@ -1,0 +1,7 @@
+contracts:
+  - name: petstore
+    type: openapi
+    path: src/main/resources/openapi.yaml
+changeset:
+  autoDetect: true
+  requireOnPR: true
