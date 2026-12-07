@@ -1,0 +1,24 @@
+name: Contractual release
+
+on:
+  push:
+    branches: ["master"]
+    paths:
+      - ".contractual/changesets/**"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  contract-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Contractual release
+        uses: contractual-dev/action@v1
+        with:
+          mode: release
+          github-token: ${{ secrets.GITHUB_TOKEN }}

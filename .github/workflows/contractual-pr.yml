@@ -1,0 +1,28 @@
+name: Contractual PR check
+
+on:
+  pull_request:
+    branches: ["master"]
+    paths:
+      - "src/main/resources/openapi.yaml"
+      - "contractual.yaml"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  contract-check:
+    # Fork PRs get a read-only token and their branch doesn't exist in this repo
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.head_ref }}
+      - name: Contractual PR check
+        uses: contractual-dev/action@v1
+        with:
+          mode: pr-check
+          github-token: ${{ secrets.GITHUB_TOKEN }}
