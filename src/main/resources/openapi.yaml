@@ -360,8 +360,6 @@ paths:
       operationId: getInventory
       x-swagger-router-controller: OrderController
       responses:
-        '4XX':
-          description: Client error
         '200':
           description: successful operation
           content:
@@ -394,7 +392,6 @@ paths:
           application/x-www-form-urlencoded:
             schema:
               $ref: '#/components/schemas/Order'
-      security: []
       responses:
         '200':
           description: successful operation
@@ -424,7 +421,6 @@ paths:
           schema:
             type: integer
             format: int64
-      security: []
       responses:
         '200':
           description: successful operation
@@ -456,7 +452,6 @@ paths:
           schema:
             type: integer
             format: int64
-      security: []
       responses:
         '200':
           description: order deleted
@@ -486,10 +481,7 @@ paths:
           application/x-www-form-urlencoded:
             schema:
               $ref: '#/components/schemas/User'
-      security: []
       responses:
-        '4XX':
-          description: Client error
         '200':
           description: successful operation
           content:
@@ -516,10 +508,7 @@ paths:
               type: array
               items:
                 $ref: '#/components/schemas/User'
-      security: []
       responses:
-        '4XX':
-          description: Client error
         '200':
           description: Successful operation
           content:
@@ -551,7 +540,6 @@ paths:
           required: false
           schema:
             type: string
-      security: []
       responses:
         '200':
           description: successful operation
@@ -585,10 +573,7 @@ paths:
       description: Log user out of the system.
       operationId: logoutUser
       parameters: []
-      security: []
       responses:
-        '4XX':
-          description: Client error
         '200':
           description: successful operation
         default:
@@ -607,7 +592,6 @@ paths:
           required: true
           schema:
             type: string
-      security: []
       responses:
         '200':
           description: successful operation
@@ -650,7 +634,6 @@ paths:
           application/x-www-form-urlencoded:
             schema:
               $ref: '#/components/schemas/User'
-      security: []
       responses:
         '200':
           description: successful operation
@@ -673,7 +656,6 @@ paths:
           required: true
           schema:
             type: string
-      security: []
       responses:
         '200':
           description: User deleted
@@ -824,6 +806,24 @@ components:
           type: string
       xml:
         name: '##default'
+  requestBodies:
+    Pet:
+      description: Pet object that needs to be added to the store
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Pet'
+        application/xml:
+          schema:
+            $ref: '#/components/schemas/Pet'
+    UserArray:
+      description: List of user object
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/User'
   securitySchemes:
     petstore_auth:
       type: oauth2
